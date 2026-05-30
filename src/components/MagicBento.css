@@ -1,0 +1,151 @@
+/* ── Bento Grid ─────────────────────────────────────────────── */
+.bento-section {
+  width: 100%;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Magic Bento Card ───────────────────────────────────────── */
+.magic-bento-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 28px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-intensity: 0;
+  --glow-radius: 300px;
+  --glow-color: 132, 0, 255;
+}
+
+/* Border glow via pseudo-element */
+.magic-bento-card--border-glow {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.magic-bento-card--border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(var(--glow-color), calc(var(--glow-intensity) * 0.7)) 0%,
+    rgba(var(--glow-color), calc(var(--glow-intensity) * 0.3)) 30%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.2s;
+}
+
+/* Inner glow overlay */
+.magic-bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(var(--glow-color), calc(var(--glow-intensity) * 0.12)) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.magic-bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 30px -8px rgba(var(--glow-color), 0.25),
+    0 8px 32px -8px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Card Header ────────────────────────────────────────────── */
+.magic-bento-card__header {
+  position: relative;
+  z-index: 1;
+}
+
+.magic-bento-card__label {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--glow-color), 0.9);
+  background: rgba(var(--glow-color), 0.12);
+  border: 1px solid rgba(var(--glow-color), 0.25);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── Card Content ───────────────────────────────────────────── */
+.magic-bento-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+.magic-bento-card__title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.magic-bento-card__description {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.55;
+  margin: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Text autohide */
+.magic-bento-card--text-autohide .magic-bento-card__description {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.magic-bento-card--text-autohide:hover .magic-bento-card__description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Particles ──────────────────────────────────────────────── */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+}

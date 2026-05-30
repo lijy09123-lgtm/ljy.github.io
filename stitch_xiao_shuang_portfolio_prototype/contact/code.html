@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact | Xiao Shuang</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#e5e1e4",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#201f21",
+                    "background": "#131315",
+                    "secondary-fixed-dim": "#ffb599",
+                    "inverse-on-surface": "#313032",
+                    "inverse-surface": "#e5e1e4",
+                    "surface-tint": "#ffb874",
+                    "surface-container-high": "#2a2a2c",
+                    "on-secondary-fixed": "#370e00",
+                    "secondary-fixed": "#ffdbce",
+                    "on-tertiary-container": "#4c3e00",
+                    "on-tertiary-fixed-variant": "#544600",
+                    "surface-container-low": "#1c1b1d",
+                    "on-primary-fixed": "#2d1600",
+                    "tertiary": "#e9c400",
+                    "on-primary": "#4b2800",
+                    "primary-container": "#f7931a",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed-variant": "#7f2b00",
+                    "on-surface": "#e5e1e4",
+                    "on-secondary": "#5a1c00",
+                    "primary-fixed": "#ffdcbf",
+                    "primary": "#ffb874",
+                    "tertiary-fixed": "#ffe170",
+                    "secondary": "#ffb599",
+                    "on-tertiary-fixed": "#221b00",
+                    "tertiary-container": "#caa900",
+                    "secondary-container": "#f66018",
+                    "on-primary-fixed-variant": "#6b3b00",
+                    "outline": "#a38d7b",
+                    "surface-container-highest": "#353437",
+                    "surface-dim": "#131315",
+                    "outline-variant": "#554335",
+                    "surface-bright": "#3a393b",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#ffb874",
+                    "on-primary-container": "#603500",
+                    "surface-container-lowest": "#0e0e10",
+                    "on-tertiary": "#3a3000",
+                    "inverse-primary": "#8c4f00",
+                    "on-surface-variant": "#dbc2ae",
+                    "tertiary-fixed-dim": "#e9c400",
+                    "on-secondary-container": "#4f1700",
+                    "surface-variant": "#353437",
+                    "surface": "#131315"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack_md": "16px",
+                    "stack_lg": "32px",
+                    "margin_mobile": "24px",
+                    "margin_desktop": "80px",
+                    "grid_unit": "50px",
+                    "stack_sm": "8px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Space Grotesk"],
+                    "label-mono": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "nav-link": ["JetBrains Mono"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "nav-link": ["13px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131315;
+            color: #e5e1e4;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .blurred-blob {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(247, 147, 26, 0.15) 0%, rgba(247, 147, 26, 0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-card:hover {
+            border-color: rgba(247, 147, 26, 0.5);
+            box-shadow: 0 0 20px -5px rgba(247, 147, 26, 0.6);
+        }
+
+        .social-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-pill:hover {
+            background: #f7931a;
+            color: #2d1600;
+            transform: scale(1.05);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased min-h-screen flex flex-col">
+<!-- Blurred Background Element -->
+<div class="blurred-blob"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin_desktop py-4 bg-background/70 backdrop-blur-md border-b border-white/10">
+<div class="font-label-mono text-headline-md text-primary">S</div>
+<div class="hidden md:flex gap-8">
+<a class="font-nav-link text-nav-link uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(247,147,26,0.6)]" href="#">Home</a>
+<a class="font-nav-link text-nav-link uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(247,147,26,0.6)]" href="#">About</a>
+<a class="font-nav-link text-nav-link uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(247,147,26,0.6)]" href="#">Works</a>
+<a class="font-nav-link text-nav-link uppercase tracking-widest text-primary border-b-2 border-primary pb-1" href="#">Contact</a>
+</div>
+<button class="font-nav-link text-nav-link uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300">
+            Contact
+        </button>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-stack_lg px-margin_mobile md:px-0">
+<div class="max-w-[680px] mx-auto w-full flex flex-col items-center text-center fade-in">
+<!-- Label -->
+<span class="font-label-mono text-label-mono text-primary-container mb-stack_md uppercase tracking-[0.2em]">
+                // LET'S CONNECT
+            </span>
+<!-- Heading -->
+<h1 class="font-headline-xl text-headline-xl md:text-headline-xl text-on-background mb-stack_md">
+                Get In Touch
+            </h1>
+<!-- Subline -->
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack_lg max-w-lg">
+                I’m currently available for new opportunities and design collaborations. If you have a mission-critical project or just want to say hi, feel free to reach out.
+            </p>
+<!-- Contact Card Container -->
+<div class="w-full space-y-stack_md mt-stack_lg">
+<!-- Email Section -->
+<div class="contact-card rounded-xl p-stack_lg transition-all duration-300 group">
+<span class="font-label-mono text-[12px] text-outline block mb-2 uppercase tracking-widest">Direct Channel</span>
+<a class="font-headline-md text-[28px] text-on-surface group-hover:text-primary transition-colors duration-300 block break-all" href="mailto:511489395@qq.com">
+                        511489395@qq.com
+                    </a>
+</div>
+<!-- Phone Section -->
+<div class="flex flex-col md:flex-row gap-stack_md">
+<div class="contact-card rounded-xl p-stack_md flex-1 flex flex-col items-center justify-center transition-all duration-300">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="call">call</span>
+<span class="font-label-mono text-body-md text-on-surface">+86 185 0100 2922</span>
+</div>
+</div>
+<!-- Social Links -->
+<div class="flex flex-wrap justify-center gap-stack_md pt-stack_md">
+<a class="social-pill px-6 py-3 rounded-full border border-outline-variant/30 font-label-mono text-label-mono flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span> GitHub
+                    </a>
+<a class="social-pill px-6 py-3 rounded-full border border-outline-variant/30 font-label-mono text-label-mono flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat_bubble">chat_bubble</span> WeChat
+                    </a>
+<a class="social-pill px-6 py-3 rounded-full border border-outline-variant/30 font-label-mono text-label-mono flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span> LinkedIn
+                    </a>
+</div>
+</div>
+<!-- Visual Anchor / Image -->
+<div class="mt-20 w-full aspect-video rounded-xl overflow-hidden border border-white/5 relative group">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<img alt="Satellite view of Earth at night" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, high-resolution satellite photograph of Earth at night, showing the glowing networks of city lights across continents like glowing amber veins. The aesthetic is deep-tech and futuristic, dominated by high-contrast blacks of the void and vibrant oranges and whites from human civilization. The lighting is ethereal and atmospheric, suggesting global connectivity and technological mastery, perfectly aligned with a high-stakes aerospace design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcZol5K_GPNiIq_fdhDojd07CK2-s0d5jQJK2QbDR2SLSviuWVPOsO41BTGSg005KSlnIEmnRRLwW5ARuo7tfaOUVH-MOUv75CIwpbM1ln6u7_qn_wdwevesbaMAGtG7FNVhjzM18fQoFVtReibwjB_aL0Y7IG6irhfyAcKFuzd97xAms599BTALtn7MVs_ZJ6NC0hpHbyw4cljcPNWxamvJjy1qO6fQqeeseld6yWU6EvwKp4OCqrJ3ic7ewRCzSu5ah5uRXXipM"/>
+<div class="absolute bottom-6 left-6 z-20 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-mono text-[10px] uppercase tracking-widest text-on-surface">Transmission Active: Beijing, CN</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack_lg flex flex-col items-center justify-center border-t border-outline-variant/20 bg-transparent">
+<div class="flex gap-6 mb-4">
+<a class="font-label-mono text-label-mono text-outline hover:text-on-surface transition-colors" href="#">Home</a>
+<a class="font-label-mono text-label-mono text-outline hover:text-on-surface transition-colors" href="#">About</a>
+<a class="font-label-mono text-label-mono text-outline hover:text-on-surface transition-colors" href="#">Works</a>
+<a class="font-label-mono text-label-mono text-primary" href="#">Contact</a>
+</div>
+<div class="font-label-mono text-label-mono text-outline opacity-50">
+            © 2025 Xiao Shuang
+        </div>
+</footer>
+<script>
+        // Micro-interaction: Mouse tracking glow effect
+        document.addEventListener('mousemove', (e) => {
+            const blob = document.querySelector('.blurred-blob');
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            blob.animate({
+                left: `${x}px`,
+                top: `${y}px`
+            }, { duration: 1200, fill: 'forwards' });
+        });
+
+        // Hover lift for cards
+        const cards = document.querySelectorAll('.contact-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
